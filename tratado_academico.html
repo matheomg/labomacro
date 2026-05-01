@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratado Académico: Mecanismos de Transmisión en Economías Abiertas</title>
+    <!-- KaTeX for high-quality math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --accent: #2563eb;
+            --secondary: #64748b;
+            --border: #e2e8f0;
+            --math-bg: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        h1 { font-family: 'Playfair Display', serif; font-size: 3em; margin-bottom: 0.5em; color: #0f172a; text-align: center; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2em; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 0.5em; color: #1e293b; }
+        h3 { font-size: 1.5em; margin-top: 1.5em; color: var(--accent); }
+        p { margin-bottom: 1.2em; text-align: justify; }
+        .author-box { text-align: center; margin-bottom: 4em; color: var(--secondary); font-style: italic; }
+        .equation-box {
+            background: var(--math-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .concept-card {
+            background: #ffffff;
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .causal-chain {
+            font-family: 'JetBrains Mono', monospace;
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 30px 0; }
+        th, td { border: 1px solid var(--border); padding: 15px; text-align: left; font-size: 0.95em; }
+        th { background: #f1f5f9; font-weight: 600; }
+        .scenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        @media print { body { padding: 0; } .no-print { display: none; } }
+    </style>
+</head>
+<body>
+
+<h1>Tratado sobre Mecanismos de Transmisión Macroeconómica</h1>
+<p class="author-box">Análisis de Choques Externos y Flujos de Capital en Economías en Desarrollo<br>Basado en el Modelo FMM §7.5 y Literatura Contemporánea</p>
+
+<h2>1. Marco Conceptual</h2>
+<p>El presente documento detalla la arquitectura teórica del Laboratorio Macroeconómico. El modelo se encuadra en la tradición de la <strong>Macroeconomía del Desarrollo</strong>, analizando cómo las perturbaciones en los mercados financieros globales (shocks de tasa de interés y de riesgo) se transmiten a la economía real a través de canales financieros, cambiarios y de producción.</p>
+
+<h2>2. Microfundamentos y Ecuaciones Estructurales</h2>
+
+<h3>2.1 El Sector de los Hogares: Decisiones de Consumo y Portafolio</h3>
+<p>Los hogares operan bajo un esquema de optimización de portafolio donde los activos son <strong>sustitutos imperfectos</strong>. Esta es una desviación crucial del modelo de Mundell-Fleming estándar, permitiendo que existan diferenciales de tasas de interés en equilibrio.</p>
+
+<div class="equation-box">
+    <p><strong>1. Función de Consumo (Keynesiana):</strong></p>
+    \[ C = (1-s)(Y-T) \]
+    <p><strong>2. Demanda de Bienes No Transables (Domésticos):</strong></p>
+    \[ C_N = \delta z (1-s)(Y-T) \]
+    <p>Donde \(z = E/P_N\) es el tipo de cambio real. Un aumento de \(z\) (depreciación) encarece los bienes importados, desplazando la demanda hacia los no transables.</p>
+</div>
+
+<div class="equation-box">
+    <p><strong>3. Ecuación de Flujos de Capital (Arbitraje de Portafolio):</strong></p>
+    \[ \Delta B^* = \gamma(i^* + \varepsilon^a - i_b) \]
+    <p>Aquí, \(\gamma\) es la <em>sensibilidad de los flujos</em>. Este parámetro captura la apertura financiera. Si \(\gamma\) es elevado, pequeños cambios en el diferencial de tasas (\(i^* - i_b\)) generan movimientos masivos de capital.</p>
+</div>
+
+<h3>2.2 El Sector Bancario: El Canal del Crédito</h3>
+<p>A diferencia de los modelos de economías avanzadas, aquí las firmas dependen obligatoriamente del crédito bancario para financiar su capital de trabajo (salarios).</p>
+
+<div class="equation-box">
+    <p><strong>4. Oferta de Crédito:</strong></p>
+    \[ L^s = (1-\mu)D_P \]
+    <p>Donde \(\mu\) es el encaje legal. El sector bancario actúa como un multiplicador de la liquidez sistémica generada por las reservas internacionales.</p>
+    <p><strong>5. Tasa Activa Bancaria (\(i_L\)):</strong></p>
+    \[ i_L = \frac{i_d}{1-\mu} \]
+    <p>Esta relación muestra cómo los costos regulatorios (\(\mu\)) ensanchan el margen de intermediación bancaria.</p>
+</div>
+
+<h3>2.3 Sector Real: Oferta Agregada</h3>
+<p>La oferta de bienes exportables (\(Y_X\)) y no transables (\(Y_N\)) depende del <strong>costo marginal del trabajo ajustado por financiamiento</strong>.</p>
+
+<div class="equation-box">
+    \[ Y_X^s = Y_X^s(\underset{+}{z}, \underset{-}{i_L}) \quad , \quad Y_N^s = Y_N^s(\underset{-}{z}, \underset{-}{i_L}) \]
+    <p>Intuición: Una depreciación real aumenta la rentabilidad del sector exportador, pero un aumento en la tasa de interés bancaria (\(i_L\)) encarece la producción en ambos sectores, contrayendo la Oferta Agregada.</p>
+</div>
+
+<h2>3. Equilibrio General: El Sistema MM-NN-BB</h2>
+
+<p>El equilibrio simultáneo de los mercados de dinero, crédito y bienes se representa en el plano \((z, i_L)\). Este sistema nos permite predecir la trayectoria de las variables de estado.</p>
+
+<div class="concept-card">
+    <h3>Curva MM (Money & Money Market)</h3>
+    <p>Representa las combinaciones de \(z\) e \(i_L\) que equilibran el mercado de dinero y crédito. Tiene <strong>pendiente positiva</strong>: un aumento del tipo de cambio real reduce el ingreso real, disminuyendo la demanda de dinero y depósitos, lo que reduce la oferta de crédito y eleva la tasa de interés activa.</p>
+    
+    <h3>Curva NN (Non-Tradable Goods)</h3>
+    <p>Representa el equilibrio en el mercado de bienes domésticos. Tiene <strong>pendiente negativa</strong>: un aumento en la tasa de interés bancaria reduce la demanda interna, requiriendo una depreciación (aumento de \(z\)) para estimular la demanda de bienes locales por sustitución.</p>
+    
+    <h3>Curva BB (Balance of Payments)</h3>
+    <p>Representa el equilibrio externo (\(\Delta R^* = 0\)). Su pendiente es positiva y generalmente más elástica que la MM. Muestra que para mantener el equilibrio de la balanza de pagos ante una depreciación (que mejora la cuenta corriente), se requiere una menor tasa de interés para desalentar la entrada de capitales.</p>
+</div>
+
+<h2>4. Análisis de Escenarios y Casos de Estudio</h2>
+
+<h3>4.1 Shock de Tasa Internacional (\(i^*\))</h3>
+<div class="causal-chain">i* ↑ → Salida de Capitales → R* ↓ → Mˢ ↓ → Lˢ ↓ → iL ↑ → Y ↓</div>
+<p>Este es el caso base de vulnerabilidad. La economía sufre un "doble golpe": encarecimiento del crédito interno y contracción de la demanda agregada. La visualización 3D mostrará una espiral que desciende en el eje de reservas (\(R^*\)) mientras asciende en el eje de tasas (\(i_L\)).</p>
+
+<h3>4.2 El Caso de la Dolarización (Ajuste por Cantidades)</h3>
+<p>En una economía dolarizada, el Banco Central pierde el control de la oferta monetaria (\(M^s\)). El ajuste ante una salida de capitales no puede suavizarse mediante emisión.</p>
+<ul>
+    <li><strong>Mecanismo:</strong> La contracción de depósitos se traduce 1:1 en contracción de crédito.</li>
+    <li><strong>Resultado:</strong> Volatilidad extrema en la tasa activa y recesión más profunda que en regímenes con moneda propia.</li>
+</ul>
+
+<h3>4.3 Sudden Stop (Frenazo Súbito de Capitales)</h3>
+<p>Estudiado por Guillermo Calvo. Se caracteriza por un colapso en la entrada de capitales y una crisis de confianza.</p>
+<ul>
+    <li><strong>Bloques activados:</strong> Alta movilidad de portafolio (\(\gamma\)) y descalce de moneda.</li>
+    <li><strong>Dinámica:</strong> La trayectoria 3D es errática. Si existe descalce de moneda, la depreciación real destruye los balances de las firmas, generando una espiral contractiva inestable.</li>
+</ul>
+
+<h2>5. Descripción de los Bloques de Simulación</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Bloque</th>
+            <th>Variable Afectada</th>
+            <th>Efecto Macroeconómico</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Portafolio</strong></td>
+            <td>Parámetro \(\gamma\)</td>
+            <td>Determina la velocidad de la fuga de capitales. Un \(\gamma\) alto implica una curva BB muy sensible.</td>
+        </tr>
+        <tr>
+            <td><strong>Canal Bancario</strong></td>
+            <td>Parámetro \(\mu\)</td>
+            <td>Modifica el multiplicador del crédito. Sistemas poco profundos son más inestables ante shocks de liquidez.</td>
+        </tr>
+        <tr>
+            <td><strong>Estructura</strong></td>
+            <td>Parámetro \(\delta\)</td>
+            <td>Define si la economía es impulsada por el consumo interno o por el sector exportador.</td>
+        </tr>
+        <tr>
+            <td><strong>Política</strong></td>
+            <td>Esterilización</td>
+            <td>Acción del Banco Central para romper el vínculo entre Reservas y Oferta Monetaria (\(\Delta M^s \neq \Delta R^*\)).</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>6. Guía para la Exposición</h2>
+<p>Al utilizar el simulador en su presentación, enfoque la atención en los siguientes puntos dinámicos:</p>
+<ol>
+    <li><strong>El Equilibrio Dinámico:</strong> Muestre cómo el punto azul viaja por la curva 3D. Esto representa que la economía no salta de un equilibrio a otro, sino que atraviesa un proceso de ajuste temporal con rezagos.</li>
+    <li><strong>La Cadena Causal:</strong> Observe cómo se iluminan los nodos en el aplicativo. Esto explica la <em>cronología</em> del shock: primero impacta lo financiero (Tasas, Reservas) y finalmente lo real (Producción, Tipos de Cambio).</li>
+    <li><strong>Proyecciones 2D:</strong> Use el gráfico de \(z - i_L\) para mostrar si el ajuste es suave (amortiguado) o si presenta "overshooting" (sobreajuste).</li>
+</ol>
+
+<div class="concept-card" style="border-color: #64748b; background: #f1f5f9;">
+    <p><strong>Resumen para el Tribunal:</strong> El aplicativo demuestra que la estabilidad macroeconómica no solo depende del shock externo, sino de la arquitectura financiera interna (profundidad bancaria, régimen de portafolio y flexibilidad cambiaria).</p>
+</div>
+
+</body>
+</html>

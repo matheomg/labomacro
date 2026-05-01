@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio de Mecanismos Macroeconómicos</title>
+  <meta name="description" content="Simulador interactivo de choques externos y flujos de capital en economías abiertas — basado en FMM Cap. 7.5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Laboratorio de Mecanismos <span class="accent">Macroeconómicos</span></h1>
+        <p class="subtitle">Choques externos y flujos de capital — Modelo FMM §7.5</p>
+      </div>
+      <div class="header-right">
+        <div class="equation-display" id="state-eq">
+          S(t) = { z(t), i<sub>L</sub>(t), R*(t) }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- LEFT PANEL: Controls -->
+    <aside id="controls-panel">
+      <!-- Scenarios -->
+      <div class="panel-section" id="scenarios-section">
+        <h3 class="section-title"><span class="icon">⚡</span> Escenarios</h3>
+        <div class="scenario-grid" id="scenario-buttons">
+          <button class="scenario-btn" data-scenario="vulnerable" title="Economía emergente vulnerable ante alza de tasas externas">
+            <span class="sc-icon">🔴</span><span class="sc-label">Emergente vulnerable</span>
+          </button>
+          <button class="scenario-btn" data-scenario="buffers" title="Economía con amortiguadores externos">
+            <span class="sc-icon">🟢</span><span class="sc-label">Con amortiguadores</span>
+          </button>
+          <button class="scenario-btn" data-scenario="boom" title="Boom financiero y sesgo hacia no transables">
+            <span class="sc-icon">🟡</span><span class="sc-label">Boom financiero</span>
+          </button>
+          <button class="scenario-btn" data-scenario="sudden_stop" title="Sudden stop y espiral financiera">
+            <span class="sc-icon">🔴</span><span class="sc-label">Sudden stop</span>
+          </button>
+          <button class="scenario-btn" data-scenario="dollarized" title="Dolarización: ajuste por liquidez y actividad">
+            <span class="sc-icon">🔵</span><span class="sc-label">Dolarización</span>
+          </button>
+          <button class="scenario-btn" data-scenario="controls" title="Controles de capital como amortiguador">
+            <span class="sc-icon">🟠</span><span class="sc-label">Controles capital</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Block Selectors -->
+      <div class="panel-section" id="blocks-section">
+        <h3 class="section-title"><span class="icon">🔧</span> Bloques del modelo</h3>
+
+        <!-- 1. Shock -->
+        <div class="block-group" data-block="shock">
+          <button class="block-header" aria-expanded="true">
+            <span class="block-num">1</span> Shock externo <span class="chevron">▾</span>
+          </button>
+          <div class="block-options open">
+            <label class="opt"><input type="radio" name="shock" value="rate_up" checked><span>Subida tasa internacional</span></label>
+            <label class="opt"><input type="radio" name="shock" value="rate_down"><span>Caída tasa / boom capitales</span></label>
+            <label class="opt"><input type="radio" name="shock" value="deval_expect"><span>Expectativa devaluación</span></label>
+            <label class="opt"><input type="radio" name="shock" value="export_fall"><span>Caída precio exportación</span></label>
+            <label class="opt"><input type="radio" name="shock" value="sudden_stop"><span>Reversión súbita</span></label>
+            <label class="opt"><input type="radio" name="shock" value="country_risk"><span>Aumento riesgo país</span></label>
+          </div>
+        </div>
+
+        <!-- 2. Régimen cambiario -->
+        <div class="block-group" data-block="regime">
+          <button class="block-header">
+            <span class="block-num">2</span> Régimen cambiario <span class="chevron">▾</span>
+          </button>
+          <div class="block-options">
+            <label class="opt"><input type="radio" name="regime" value="fixed" checked><span>Tipo de cambio fijo</span></label>
+            <label class="opt"><input type="radio" name="regime" value="float"><span>Flotación limpia</span></label>
+            <label class="opt"><input type="radio" name="regime" value="managed"><span>Flotación administrada</span></label>
+            <label class="opt"><input type="radio" name="regime" value="dollarized"><span>Dolarización</span></label>
+            <label class="opt"><input type="radio" name="regime" value="capital_controls"><span>Control cambiario</span></label>
+          </div>
+        </div>
+
+        <!-- 3. Portafolio -->
+        <div class="block-group" data-block="portfolio">
+          <button class="block-header">
+            <span class="block-num">3</span> Portafolio <span class="chevron">▾</span>
+          </button>
+          <div class="block-options">
+            <label class="opt"><input type="radio" name="portfolio" value="patient"><span>Capital paciente</span></label>
+            <label class="opt"><input type="radio" name="portfolio" value="speculative" checked><span>Capital especulativo</span></label>
+            <label class="opt"><input type="radio" name="portfolio" value="flight"><span>Fuga por expectativa</span></label>
+            <label class="opt"><input type="radio" name="portfolio" value="closed"><span>Cuenta parcialmente cerrada</span></label>
+            <label class="opt"><input type="radio" name="portfolio" value="perfect"><span>Arbitraje casi perfecto</span></label>
+          </div>
+        </div>
+
+        <!-- 4. Reservas-liquidez -->
+        <div class="block-group" data-block="reserves">
+          <button class="block-header">
+            <span class="block-num">4</span> Reservas–liquidez <span class="chevron">▾</span>
+          </button>
+          <div class="block-options">
+            <label class="opt"><input type="radio" name="reserves" value="one_to_one" checked><span>Transmisión 1:1</span></label>
+            <label class="opt"><input type="radio" name="reserves" value="compensating"><span>BC compensador</span></label>
+            <label class="opt"><input type="radio" name="reserves" value="active_steril"><span>Esterilización activa</span></label>
+            <label class="opt"><input type="radio" name="reserves" value="limited_steril"><span>Esterilización limitada</span></label>
+            <label class="opt"><input type="radio" name="reserves" value="no_emission"><span>Sin emisión / dolarizada</span></label>
+          </div>
+        </div>
+
+        <!-- 5. Canal bancario -->
+        <div class="block-group" data-block="banking">
+          <button class="block-header">
+            <span class="block-num">5</span> Canal bancario <span class="chevron">▾</span>
+          </button>
+          <div class="block-options">
+            <label class="opt"><input type="radio" name="banking" value="dependent" checked><span>Firmas dependientes crédito</span></label>
+            <label class="opt"><input type="radio" name="banking" value="diversified"><span>Financiamiento diversificado</span></label>
+            <label class="opt"><input type="radio" name="banking" value="shallow"><span>Sistema poco profundo</span></label>
+            <label class="opt"><input type="radio" name="banking" value="liquid"><span>Sistema líquido</span></label>
+            <label class="opt"><input type="radio" name="banking" value="fragile"><span>Fragilidad bancaria</span></label>
+          </div>
+        </div>
+
+        <!-- 6. Estructura productiva -->
+        <div class="block-group" data-block="production">
+          <button class="block-header">
+            <span class="block-num">6</span> Estructura productiva <span class="chevron">▾</span>
+          </button>
+          <div class="block-options">
+            <label class="opt"><input type="radio" name="production" value="tradable"><span>Exportadora transable</span></label>
+            <label class="opt"><input type="radio" name="production" value="nontradable"><span>Economía de no transables</span></label>
+            <label class="opt"><input type="radio" name="production" value="import_dep" checked><span>Importadora dependiente</span></label>
+            <label class="opt"><input type="radio" name="production" value="primary"><span>Primario-exportadora</span></label>
+            <label class="opt"><input type="radio" name="production" value="industrial"><span>Industrial con encadenamientos</span></label>
+          </div>
+        </div>
+
+        <!-- 7. Vulnerabilidad -->
+        <div class="block-group" data-block="vulnerability">
+          <button class="block-header">
+            <span class="block-num">7</span> Vulnerabilidad financiera <span class="chevron">▾</span>
+          </button>
+          <div class="block-options">
+            <label class="opt"><input type="radio" name="vulnerability" value="low" checked><span>Bajo descalce</span></label>
+            <label class="opt"><input type="radio" name="vulnerability" value="currency"><span>Descalce de moneda</span></label>
+            <label class="opt"><input type="radio" name="vulnerability" value="maturity"><span>Descalce de plazos</span></label>
+            <label class="opt"><input type="radio" name="vulnerability" value="procyclical"><span>Crédito procíclico</span></label>
+            <label class="opt"><input type="radio" name="vulnerability" value="endogenous_risk"><span>Riesgo país endógeno</span></label>
+          </div>
+        </div>
+
+        <!-- 8. Política -->
+        <div class="block-group" data-block="policy">
+          <button class="block-header">
+            <span class="block-num">8</span> Respuesta de política <span class="chevron">▾</span>
+          </button>
+          <div class="block-options">
+            <label class="opt"><input type="radio" name="policy" value="none" checked><span>Sin intervención</span></label>
+            <label class="opt"><input type="radio" name="policy" value="sterilize"><span>Esterilización monetaria</span></label>
+            <label class="opt"><input type="radio" name="policy" value="fiscal"><span>Ajuste fiscal</span></label>
+            <label class="opt"><input type="radio" name="policy" value="cap_controls"><span>Controles capitales CP</span></label>
+            <label class="opt"><input type="radio" name="policy" value="reserves_acc"><span>Acumulación reservas</span></label>
+            <label class="opt"><input type="radio" name="policy" value="credit_exp"><span>Expansión crediticia</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Run button -->
+      <button id="run-btn" class="primary-btn">
+        <span class="btn-icon">▶</span> Simular
+      </button>
+    </aside>
+
+    <!-- CENTER: 3D Visualization -->
+    <section id="viz-panel">
+      <div id="viz3d-container">
+        <canvas id="canvas3d"></canvas>
+        <div id="viz-overlay">
+          <div class="axis-label axis-x">z (tipo de cambio real)</div>
+          <div class="axis-label axis-y">i<sub>L</sub> (tasa activa)</div>
+          <div class="axis-label axis-z">R* (reservas)</div>
+        </div>
+      </div>
+      <!-- Playback -->
+      <div id="playback-bar">
+        <button class="pb-btn" id="play-btn" title="Play">
+          <svg viewBox="0 0 24 24" width="20" height="20"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
+        </button>
+        <button class="pb-btn" id="pause-btn" title="Pause">
+          <svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="4" width="4" height="16" fill="currentColor"/><rect x="15" y="4" width="4" height="16" fill="currentColor"/></svg>
+        </button>
+        <button class="pb-btn" id="reset-btn" title="Reset">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" fill="currentColor"/></svg>
+        </button>
+        <div class="speed-control">
+          <label>Velocidad</label>
+          <input type="range" id="speed-slider" min="0.1" max="3" step="0.1" value="1">
+        </div>
+        <input type="range" id="time-slider" min="0" max="1" step="0.002" value="0">
+        <span id="time-display" class="mono">t = 0.00</span>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <aside id="right-panel">
+      <!-- MM-NN-BB -->
+      <div class="panel-section" id="mmnnbb-section">
+        <h3 class="section-title">Diagrama MM-NN-BB</h3>
+        <div class="diagram-wrap">
+          <canvas id="mmnnbb-canvas" width="360" height="300"></canvas>
+        </div>
+      </div>
+      <!-- Causal Chain -->
+      <div class="panel-section" id="chain-section">
+        <h3 class="section-title">Cadena causal</h3>
+        <div id="causal-chain"></div>
+      </div>
+      <!-- Explanation -->
+      <div class="panel-section" id="explanation-section">
+        <h3 class="section-title">Mecanismo</h3>
+        <p id="explanation-text" class="explanation">Seleccione un escenario o configure los bloques y presione <strong>Simular</strong>.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- BOTTOM: 2D Projections -->
+  <section id="projections-bar">
+    <div class="proj-card">
+      <h4>z — i<sub>L</sub></h4>
+      <canvas id="proj-z-il" width="280" height="180"></canvas>
+    </div>
+    <div class="proj-card">
+      <h4>t — R*</h4>
+      <canvas id="proj-t-r" width="280" height="180"></canvas>
+    </div>
+    <div class="proj-card">
+      <h4>t — M<sup>s</sup></h4>
+      <canvas id="proj-t-ms" width="280" height="180"></canvas>
+    </div>
+    <div class="proj-card">
+      <h4>Y<sub>X</sub> — Y<sub>N</sub></h4>
+      <canvas id="proj-yx-yn" width="280" height="180"></canvas>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

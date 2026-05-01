@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Académica - Laboratorio Macro §7.5</title>
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f111a;
+            --text: #e0e0e0;
+            --accent: #5b8cff;
+            --card-bg: #1a1c2e;
+            --border: #2d304a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: white;
+            margin-top: 2em;
+        }
+        h1 { font-size: 2.5em; border-bottom: 2px solid var(--accent); padding-bottom: 0.3em; margin-top: 0; }
+        h2 { border-left: 4px solid var(--accent); padding-left: 15px; }
+        .katex-display { overflow-x: auto; padding: 10px 0; }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.03);
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+        }
+        th { background: rgba(91,140,255,0.1); color: var(--accent); }
+        code { font-family: 'JetBrains Mono', monospace; background: rgba(0,0,0,0.3); padding: 2px 5px; border-radius: 4px; }
+        .causal {
+            font-family: 'JetBrains Mono', monospace;
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            color: #4ade80;
+            text-align: center;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Guía Académica: Laboratorio de Mecanismos Macroeconómicos</h1>
+<p><em>Modelo de Economía Abierta Pequeña con Flujos de Capital y Sector Bancario — Basado en FMM §7.5</em></p>
+
+<h2>1. Introducción Teórica</h2>
+<p>Este laboratorio implementa un modelo estructural de equilibrio general diseñado para analizar la respuesta de una economía abierta ante perturbaciones en los flujos internacionales de capital. A diferencia de los modelos IS-LM tradicionales, este marco incorpora explícitamente un <strong>sector bancario comercial</strong> y una <strong>cartera diversificada de activos</strong> de los hogares.</p>
+
+<h2>2. Estructura del Modelo: Agentes y Ecuaciones</h2>
+
+<h3>2.1 Hogares</h3>
+<p>Los hogares maximizan su utilidad consumiendo bienes nacionales e importados. Su riqueza se distribuye en cuatro activos: dinero, depósitos, bonos nacionales y bonos extranjeros.</p>
+
+<div class="card">
+    <p><strong>Consumo total (Keynesiano):</strong></p>
+    \[ C = (1-s)(Y-T) \]
+    <p><strong>Demanda de Bonos Extranjeros (Flujos de Capital):</strong></p>
+    \[ \Delta B^* = \gamma(i^* + \varepsilon^a - i_b) \]
+    <p>Aquí, \(\gamma\) representa la movilidad del capital. Si \(\gamma \to \infty\), se cumple la paridad no cubierta de intereses.</p>
+</div>
+
+<h3>2.2 Firmas y Producción</h3>
+<p>Existen dos sectores: transables (X) y no transables (N). Las firmas dependen del crédito bancario para pagar salarios antes de la venta del producto.</p>
+
+<div class="card">
+    <p><strong>Oferta Sectorial:</strong></p>
+    \[ Y_h^s = \left[\frac{1}{\alpha w_h(1+i_L)}\right]^{1/(\alpha-1)} \]
+    <p>Donde \(i_L\) es la tasa activa bancaria. Un aumento en el costo del crédito reduce la producción directamente.</p>
+</div>
+
+<h3>2.3 El Banco Central y la Oferta Monetaria</h3>
+<p>Bajo tipo de cambio fijo, la oferta monetaria es endógena y depende de las reservas internacionales:</p>
+<div class="card">
+    \[ M^s = L_g + R^* \]
+    \[ \Delta R^* = Y_X^s - C_I - \Delta B^* \]
+</div>
+
+<h2>3. El Sistema Reducido MM-NN-BB</h2>
+<p>El modelo se puede condensar en tres curvas de equilibrio en el plano \((z, i_L)\):</p>
+
+<ul>
+    <li><strong>MM (Equilibrio Monetario-Crediticio):</strong> Pendiente positiva. Relaciona el equilibrio del dinero y el crédito.</li>
+    <li><strong>NN (Equilibrio de Bienes Domésticos):</strong> Pendiente negativa. Equilibrio entre oferta y demanda de no transables.</li>
+    <li><strong>BB (Equilibrio Externo):</strong> Pendiente positiva (generalmente más empinada que MM). Representa el equilibrio de la balanza de pagos.</li>
+</ul>
+
+<h2>4. Escenarios de Simulación</h2>
+
+<h3>4.1 Emergente Vulnerable</h3>
+<div class="causal">i* ↑ → ΔB* ↑ → R* ↓ → Mˢ ↓ → Lˢ ↓ → iL ↑ → z ↓ → Y ↓</div>
+<p>Simula una crisis de salida de capitales por alza de tasas en EE.UU. La contracción de reservas reduce la liquidez bancaria, disparando la tasa de interés y frenando la economía.</p>
+
+<h3>4.2 Dolarización (Ajuste por Liquidez)</h3>
+<div class="causal">i* ↑ → ΔB* ↑ → R* ↓ → [Mˢ fija] → iL ↑↑ → Y ↓↓</div>
+<p>En dolarización, no hay emisión propia. La pérdida de reservas (liquidez) no puede ser compensada, forzando un ajuste mucho más agresivo en la tasa de interés activa.</p>
+
+<h3>4.3 Sudden Stop (Frenazo Súbito)</h3>
+<p>Combina un alza de tasas con un colapso de la movilidad del capital (\(\gamma\)) y una crisis de expectativas. Genera trayectorias en espiral de alta inestabilidad.</p>
+
+<h2>5. Visualización 3D: El Espacio de Estados</h2>
+<p>La aplicación visualiza la trayectoria \( S(t) = \{z(t), i_L(t), R^*(t)\} \). </p>
+<ul>
+    <li><strong>z (eje x):</strong> Tipo de cambio real.</li>
+    <li><strong>i_L (eje y):</strong> Tasa de interés activa.</li>
+    <li><strong>R* (eje z):</strong> Nivel de reservas internacionales.</li>
+</ul>
+<p>Las "sombras" proyectadas en los planos permiten ver el ajuste parcial en cada dimensión, facilitando la comprensión de la dinámica de transición entre el equilibrio inicial \(E_0\) y el final \(E_1\).</p>
+
+</body>
+</html>
